@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gmail Clone</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="classifier.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link
+href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+rel="stylesheet">
+
+<style>
+
+body{
+    font-family:'Google Sans','Roboto',sans-serif;
+    background:#f6f8fc;
+    overflow:hidden;
+}
+
+/* Gmail Scrollbar */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#c7c7c7;
+    border-radius:10px;
+}
+
+/* Mail Row */
+
+.mail-row{
+    height:40px;
+    border-bottom:1px solid #eceff1;
+    transition:all .15s ease;
+}
+
+.mail-row:hover{
+    background:#f5f7f7;
+    box-shadow:0 1px 2px rgba(60,64,67,.15);
+
+}
+
+.mail-row.unread{
+    font-weight:700;
+    color:#202124;
+}
+
+.sidebar-item{
+    height:32px;
+    border-radius:0 16px 16px 0;
+}
+
+.sidebar-item.active{
+    background:#d3e3fd;
+    font-weight:600;
+}
+
+.tab-active{
+    color:#0b57d0;
+    border-bottom:3px solid #0b57d0;
+}
+.material-symbols-outlined{
+    font-size:20px;
+    line-height:1;
+    vertical-align:middle;
+}
+</style>
+</head>
+<body>
+
+<div class="flex h-screen">
+
+    <!-- Sidebar -->
+
+    <aside class="w-[256px] bg-[#f6f8fc] flex flex-col">
+
+        <div class="h-16 flex items-center gap-4 px-5">
+
+            <span class="material-symbols-outlined text-[#5f6368]">
+                menu
+            </span>
+
+            <img
+            src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/logo_gmail_lockup_default_1x_r5.png"
+            class="h-10">
+
+        </div>
+
+        <div class="px-2 mt-2">
+
+            <button
+            class="w-[145px]
+            h-[56px]
+            bg-[#c2e7ff]
+            rounded-2xl
+            flex
+            items-center
+            gap-4
+            pl-5
+            shadow-sm">
+
+            <span class="material-symbols-outlined">
+            edit
+            </span>
+
+            <span class="text-[14px] font-medium">
+            Compose
+            </span>
+
+            </button>
+
+        </div>
+
+        <div class="mt-5">
+
+            <div
+            id="inbox-btn"
+            class="sidebar-item active flex items-center justify-between px-6">
+
+                <div class="flex gap-4 items-center">
+
+                    <span class="material-symbols-outlined">
+                        inbox
+                    </span>
+
+                    Inbox
+
+                </div>
+
+                <span
+                id="inbox-count"
+                class="font-semibold">
+
+                    0
+
+                </span>
+
+            </div>
+            <div
+            id="needs-reply-btn"
+            class="sidebar-item flex items-center justify-between px-6 mt-1">
+
+                <div class="flex items-center gap-4">
+
+                    <span class="material-symbols-outlined">
+                        reply
+                    </span>
+
+                    <span>
+                        Needs Reply
+                    </span>
+
+                </div>
+
+                <span
+                id="needs-reply-count"
+                class="font-semibold">
+
+                    0
+
+                </span>
+
+            </div>
+
+            <div class="sidebar-item flex items-center px-6 gap-4 mt-1">
+                <span class="material-symbols-outlined">
+                    star
+                    </span>
+
+                    Starred
+            </div>
+
+            <div class="sidebar-item flex items-center px-6 gap-4 mt-1">
+                <span class="material-symbols-outlined">
+                    schedule
+                    </span>
+
+                    Snoozed
+            </div>
+
+            <div class="sidebar-item flex items-center px-6 gap-4 mt-1">
+                <span class="material-symbols-outlined">
+                    send
+                    </span>
+
+                    Sent
+            </div>
+
+            <div class="sidebar-item flex items-center justify-between px-6 mt-1">
+                <div class="flex gap-4 items-center"><span class="material-symbols-outlined">
+                draft
+                </span>
+
+                Drafts</div>
+                <span>11</span>
+            </div>
+
+            <div class="sidebar-item flex items-center justify-between px-6 mt-1">
+                <div class="flex gap-4 items-center"><span class="material-symbols-outlined">
+                receipt_long
+                </span>
+
+                Bills</div>
+                <span>5</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="flex-1 flex flex-col">
+
+        <!-- Header -->
+
+        <div class="h-16 flex items-center px-6 gap-5">
+
+            <div class="flex-1 max-w-[720px]">
+
+                <div class="h-12 rounded-full bg-[#eaf1fb] flex items-center px-5">
+
+                    <span class="material-symbols-outlined">
+                    search
+                    </span>
+
+                    <input
+                        class="bg-transparent ml-4 flex-1 outline-none text-[16px]"
+                        placeholder="Search mail"
+                    >
+
+                    <span class="material-symbols-outlined">
+tune
+</span>
+
+                </div>
+
+            </div>
+
+            <div class="ml-auto flex gap-5 text-xl text-[#5f6368]">
+
+                <div class="ml-auto flex items-center gap-5">
+
+    <span class="material-symbols-outlined">
+        help
+    </span>
+
+    <span class="material-symbols-outlined">
+        settings
+    </span>
+
+    <span class="material-symbols-outlined">
+        apps
+    </span>
+
+    <img
+    src="https://i.pravatar.cc/80"
+    class="w-8 h-8 rounded-full">
+
+</div>
+
+            </div>
+
+        </div>
+
+        <!-- Mail Container -->
+
+        <div class="flex-1 px-4 pb-4 min-h-0">
+
+            <div class="bg-white rounded-[28px] h-full flex flex-col">
+
+                <!-- Toolbar -->
+
+                <div class="h-12 border-b flex items-center px-5 gap-6 text-gray-600">
+
+                    ☐
+
+                    ↻
+
+                    ⋮
+
+                    <div class="ml-auto text-sm">
+
+                        1–50 of 3,605
+
+                    </div>
+
+                </div>
+
+                <!-- Tabs -->
+
+                <div class="h-14 flex border-b">
+
+                    <div class="tab-active flex-1 flex items-center px-6 gap-3">
+                        <span class="material-symbols-outlined">
+inbox
+</span>
+
+Primary
+                    </div>
+
+                    <div class="flex-1 flex items-center px-6 gap-3 text-gray-600">
+                        <span class="material-symbols-outlined">
+sell
+</span>
+
+Promotions
+                    </div>
+
+                    <div class="flex-1 flex items-center px-6 gap-3 text-gray-600">
+                        <span class="material-symbols-outlined">
+group
+</span>
+
+Social
+                    </div>
+
+                    <div class="flex-1 flex items-center px-6 gap-3 text-gray-600">
+                        <span class="material-symbols-outlined">
+info
+</span>
+
+Updates
+                    </div>
+
+                </div>
+
+                <!-- Emails -->
+
+                <div
+    id="email-list"
+    class="flex-1 overflow-y-auto overflow-x-hidden">
+</div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<script>
+
+// =============================
+// Format Gmail-style dates
+// =============================
+let allEmails = [];
+let needsReplyEmails = [];
+
+function formatDate(dateString){
+
+    if(!dateString) return "";
+
+    const date = new Date(dateString);
+    const now = new Date();
+
+    if(date.toDateString() === now.toDateString()){
+
+        return date.toLocaleTimeString([],{
+            hour:'numeric',
+            minute:'2-digit'
+        });
+
+    }
+
+    return date.toLocaleDateString([],{
+        month:'short',
+        day:'numeric'
+    });
+
+}
+
+
+// =============================
+// Render Emails
+// =============================
+
+function renderEmails(emails){
+
+    const container =
+    document.getElementById("email-list");
+
+    if(!container){
+
+        console.error(
+            "email-list container not found"
+        );
+
+        return;
+
+    }
+
+    container.innerHTML = "";
+
+    emails.forEach(mail=>{
+
+        const senderName =
+        (mail.sender || "")
+        .split("@")[0]
+        .replace(/[._-]/g," ")
+        .replace(/\b\w/g,c=>c.toUpperCase())
+        .substring(0,20);
+
+        const snippet =
+        (mail.snippet || "")
+        .substring(0,70);
+
+        container.innerHTML += `
+
+        <div class="mail-row flex items-center px-4 cursor-pointer hover:bg-[#f5f7f7]">
+
+            <input
+            type="checkbox"
+            class="mr-3">
+
+            <span
+            class="material-symbols-rounded mr-3 text-gray-400">
+                star
+            </span>
+
+            <div
+            class="w-[180px] truncate font-medium">
+
+                ${senderName}
+
+            </div>
+
+            <div
+            class="flex-1 truncate">
+
+                <strong>
+                    ${mail.subject || ""}
+                </strong>
+
+                ${
+                    snippet
+                    ? ` - ${snippet}`
+                    : ""
+                }
+
+            </div>
+
+            <div
+            class="w-[90px] text-right text-sm text-gray-600">
+
+                ${formatDate(mail.received_time)}
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+    console.log(
+    "Rendered:",
+    document.querySelectorAll(".mail-row").length
+);
+
+}
+
+
+// =============================
+// Load Emails
+// =============================
+
+async function loadEmails(){
+
+    try{
+
+        const response =
+        await fetch("emails.json");
+
+        const emails =
+        await response.json();
+
+        emails.sort(
+            (a,b)=>
+            new Date(b.received_time)
+            -
+            new Date(a.received_time)
+        );
+
+        allEmails = emails;
+
+        needsReplyEmails =
+        getNeedsReplyEmails(
+            allEmails
+        );
+
+        // Inbox Count
+
+        const inboxCount =
+        document.getElementById(
+            "inbox-count"
+        );
+
+        if(inboxCount){
+
+            inboxCount.textContent =
+            allEmails.length;
+
+        }
+
+        // Needs Reply Count
+
+        const needsReplyCount =
+        document.getElementById(
+            "needs-reply-count"
+        );
+
+        if(needsReplyCount){
+
+            needsReplyCount.textContent =
+            needsReplyEmails.length;
+
+        }
+
+        // Default View
+
+        renderEmails(
+            allEmails
+        );
+
+        console.log(
+            "Loaded:",
+            allEmails.length
+        );
+
+        console.log(
+            "Needs Reply:",
+            needsReplyEmails.length
+        );
+
+    }
+
+    catch(error){
+
+        console.error(
+            "Failed to load emails:",
+            error
+        );
+
+    }
+
+}
+
+
+// =============================
+// Sidebar Selection
+// =============================
+
+document
+.querySelectorAll(".sidebar-item")
+.forEach(item=>{
+
+    item.addEventListener("click",()=>{
+
+        document
+        .querySelectorAll(".sidebar-item")
+        .forEach(i=>{
+
+            i.classList.remove("active");
+
+        });
+
+        item.classList.add("active");
+
+    });
+
+});
+
+// =============================
+// Inbox View
+// =============================
+
+const inboxBtn =
+document.getElementById(
+    "inbox-btn"
+);
+
+if(inboxBtn){
+
+    inboxBtn.addEventListener(
+        "click",
+        ()=>{
+
+            renderEmails(
+                allEmails
+            );
+
+        }
+    );
+
+}
+
+
+// =============================
+// Needs Reply View
+// =============================
+
+const needsReplyBtn =
+document.getElementById(
+    "needs-reply-btn"
+);
+
+if(needsReplyBtn){
+
+    needsReplyBtn.addEventListener(
+        "click",
+        ()=>{
+
+            renderEmails(
+                needsReplyEmails
+            );
+
+        }
+    );
+
+}
+
+// =============================
+// Mail Row Selection
+// =============================
+
+document.addEventListener(
+    "click",
+    (e)=>{
+
+        const row =
+        e.target.closest(".mail-row");
+
+        if(!row) return;
+
+        document
+        .querySelectorAll(".mail-row")
+        .forEach(r=>{
+
+            r.classList.remove(
+                "bg-[#f2f6fc]"
+            );
+
+        });
+
+        row.classList.add(
+            "bg-[#f2f6fc]"
+        );
+
+    }
+);
+
+
+// =============================
+// Start App
+// =============================
+
+loadEmails();
+
+</script>
+</body>
+</html>
